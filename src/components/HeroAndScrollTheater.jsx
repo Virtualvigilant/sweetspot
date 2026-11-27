@@ -16,7 +16,11 @@ import CyclesCupStage from './CyclesCupStage';
 import { CupStudioLighting, SweetSpotCupModel } from './SweetSpotCup3D';
 import { SCROLL_STAGES } from '../data/sweetSpotData';
 
-export default function HeroAndScrollTheater({ onExploreMenu, onJumpCustomizer }) {
+export default function HeroAndScrollTheater({
+  theme = 'dark',
+  onExploreMenu,
+  onJumpCustomizer,
+}) {
   const theaterRef = useRef(null);
   const scrollProgressRef = useRef(0);
 
@@ -100,7 +104,13 @@ export default function HeroAndScrollTheater({ onExploreMenu, onJumpCustomizer }
     });
   };
 
-  const currentStageData = SCROLL_STAGES[activeStage] || SCROLL_STAGES[0];
+  const rawStageData = SCROLL_STAGES[activeStage] || SCROLL_STAGES[0];
+  const resolveAccent = (st) =>
+    theme === 'light' && st.id === 'stage-02' ? '#B87A35' : st.accent;
+  const currentStageData = {
+    ...rawStageData,
+    accent: resolveAccent(rawStageData),
+  };
   const allowOrbitDrag = !isMobile || touchSpinEnabled;
 
   const renderLive3DCanvas = (isScrollMode, exp, peel, spin = false, interactive = true) => (
@@ -285,6 +295,7 @@ export default function HeroAndScrollTheater({ onExploreMenu, onJumpCustomizer }
             <div className="tss-mobile-stage-pills">
               {SCROLL_STAGES.map((st, idx) => {
                 const isCurrent = idx === activeStage;
+                const stAccent = resolveAccent(st);
                 return (
                   <button
                     key={st.id}
@@ -292,7 +303,11 @@ export default function HeroAndScrollTheater({ onExploreMenu, onJumpCustomizer }
                     className={`tss-mob-stage-pill ${isCurrent ? 'is-current' : ''}`}
                     style={
                       isCurrent
-                        ? { borderColor: st.accent, background: `${st.accent}28`, color: '#fff' }
+                        ? {
+                            borderColor: stAccent,
+                            background: `${stAccent}24`,
+                            color: 'var(--cream-100)',
+                          }
                         : undefined
                     }
                   >
@@ -464,6 +479,7 @@ export default function HeroAndScrollTheater({ onExploreMenu, onJumpCustomizer }
                 {SCROLL_STAGES.map((st, idx) => {
                   const isDone = idx < activeStage;
                   const isCurrent = idx === activeStage;
+                  const stAccent = resolveAccent(st);
                   return (
                     <button
                       key={st.id}
@@ -473,8 +489,8 @@ export default function HeroAndScrollTheater({ onExploreMenu, onJumpCustomizer }
                       <span
                         className="tss-rail-dot"
                         style={{
-                          borderColor: isCurrent || isDone ? st.accent : 'rgba(255,248,240,0.25)',
-                          background: isCurrent ? st.accent : 'transparent',
+                          borderColor: isCurrent || isDone ? stAccent : 'var(--border-highlight)',
+                          background: isCurrent ? stAccent : 'transparent',
                         }}
                       />
                       <span className="tss-rail-num">{st.number}</span>

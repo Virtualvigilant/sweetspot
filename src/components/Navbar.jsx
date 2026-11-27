@@ -1,7 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { ShoppingBag, Sparkles, Package, Menu, X, Layers, BookOpen, UtensilsCrossed } from 'lucide-react';
+import {
+  ShoppingBag,
+  Sparkles,
+  Package,
+  Menu,
+  X,
+  Layers,
+  BookOpen,
+  UtensilsCrossed,
+  Sun,
+  Moon,
+} from 'lucide-react';
 
-export default function Navbar({ cartCount, boxCount, onOpenCart }) {
+export default function Navbar({ cartCount, boxCount, onOpenCart, theme = 'dark', onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -16,6 +27,8 @@ export default function Navbar({ cartCount, boxCount, onOpenCart }) {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const isLight = theme === 'light';
 
   return (
     <header className={`tss-navbar ${scrolled || mobileOpen ? 'is-scrolled' : ''}`}>
@@ -48,11 +61,22 @@ export default function Navbar({ cartCount, boxCount, onOpenCart }) {
         </nav>
 
         <div className="tss-nav-actions">
+          <button
+            className="tss-theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+            title={isLight ? 'Switch to Midnight Espresso (Dark)' : 'Switch to Vanilla Cream (Light)'}
+          >
+            {isLight ? <Moon size={16} /> : <Sun size={16} />}
+            <span className="tss-theme-label">{isLight ? 'Dark' : 'Light'}</span>
+          </button>
+
           <button className="tss-cart-trigger" onClick={onOpenCart} aria-label="Open order bag">
             <ShoppingBag size={17} />
             <span className="tss-cart-label-desktop">Order Bag</span>
             <span className="tss-cart-badge">{cartCount}</span>
           </button>
+
           <button
             className="tss-mobile-toggle"
             onClick={() => setMobileOpen((v) => !v)}
@@ -85,6 +109,15 @@ export default function Navbar({ cartCount, boxCount, onOpenCart }) {
           <button onClick={() => scrollTo('story')}>
             <BookOpen size={17} />
             <span>Handcrafted in Nakuru</span>
+          </button>
+          <button
+            onClick={() => {
+              onToggleTheme();
+              setMobileOpen(false);
+            }}
+          >
+            {isLight ? <Moon size={17} /> : <Sun size={17} />}
+            <span>Switch to {isLight ? 'Midnight Espresso (Dark)' : 'Vanilla Cream (Light)'}</span>
           </button>
         </div>
       )}

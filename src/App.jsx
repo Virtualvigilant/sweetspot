@@ -9,6 +9,12 @@ import StoryAndGallery from './components/StoryAndGallery';
 import CartDrawer from './components/CartDrawer';
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('tss-theme') || 'dark';
+    }
+    return 'dark';
+  });
   const [cart, setCart] = useState([]);
   const [boxSlots, setBoxSlots] = useState([
     {
@@ -26,6 +32,20 @@ export default function App() {
   ]);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState(null);
+
+  // Sync Light / Dark theme to root HTML attribute, localStorage & mobile status bar
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('tss-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#fdf8f2' : '#120b09');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // Initialize buttery smooth Lenis momentum scrolling (native touch inertia on mobile)
   useEffect(() => {
@@ -114,10 +134,13 @@ export default function App() {
         cartCount={totalCartCount}
         boxCount={boxSlots.length}
         onOpenCart={() => setCartOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main>
         <HeroAndScrollTheater
+          theme={theme}
           onExploreMenu={() => scrollToSection('collections')}
           onJumpCustomizer={() => scrollToSection('customizer')}
         />
