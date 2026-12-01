@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MapPin, HeartHandshake, Leaf, ShieldCheck, X, Instagram, PhoneCall } from 'lucide-react';
+import { IMG_SIZES, responsiveImg } from '../utils/responsiveImage';
 
 const GALLERY_SHOTS = [
   {
@@ -81,7 +82,7 @@ export default function StoryAndGallery({ onJumpCustomizer }) {
             <div className="tss-story-photo-stack">
               <div className="tss-scoop-hero-card" onClick={() => setLightboxShot(GALLERY_SHOTS[1])}>
                 <img
-                  src="/images/brand/spoon-indulge-scoop.jpg"
+                  {...responsiveImg('/images/brand/spoon-indulge-scoop.jpg', IMG_SIZES.half)}
                   alt="Scooping into The Sweet Spot strawberry cheesecake cup"
                   loading="lazy"
                 />
@@ -105,7 +106,11 @@ export default function StoryAndGallery({ onJumpCustomizer }) {
                   className="tss-lookbook-tile"
                   onClick={() => setLightboxShot(shot)}
                 >
-                  <img src={shot.src} alt={shot.caption} loading="lazy" />
+                  <img
+                    {...responsiveImg(shot.src, IMG_SIZES.lookbook)}
+                    alt={shot.caption}
+                    loading="lazy"
+                  />
                   <div className="tss-lookbook-overlay">
                     <span>{shot.caption}</span>
                   </div>
@@ -127,7 +132,10 @@ export default function StoryAndGallery({ onJumpCustomizer }) {
             >
               <X size={20} />
             </button>
-            <img src={lightboxShot.src} alt={lightboxShot.caption} />
+            <img
+              {...responsiveImg(lightboxShot.src, IMG_SIZES.lightbox)}
+              alt={lightboxShot.caption}
+            />
             <p>{lightboxShot.caption}</p>
           </div>
         </div>

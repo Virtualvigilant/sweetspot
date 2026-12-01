@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Plus, Minus, Trash2, Smartphone, MessageCircle, CheckCircle2, MapPin } from 'lucide-react';
+import { IMG_SIZES, responsiveImg } from '../utils/responsiveImage';
 
 const NAKURU_ZONES = [
   { id: 'cbd', label: 'Nakuru CBD / Town Center', fee: 80 },
@@ -95,7 +96,7 @@ export default function CartDrawer({
             <div className="tss-drawer-items">
               {items.map((item) => (
                 <div key={item.id} className="tss-drawer-item">
-                  <img src={item.image} alt={item.name} />
+                  <img {...responsiveImg(item.image, IMG_SIZES.thumb)} alt={item.name} />
                   <div className="tss-drawer-item-body">
                     <div className="tss-drawer-item-top">
                       <strong>{item.name}</strong>

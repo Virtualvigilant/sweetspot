@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Package, Plus, X, Gift, Sparkles, Check } from 'lucide-react';
 import { PRODUCTS } from '../data/sweetSpotData';
+import { IMG_SIZES, responsiveImg } from '../utils/responsiveImage';
 
 export default function FourPackBoxBuilder({ boxSlots, onAddSlot, onRemoveSlot, onCommitBoxToCart }) {
   const [giftNote, setGiftNote] = useState('');
@@ -41,7 +42,7 @@ export default function FourPackBoxBuilder({ boxSlots, onAddSlot, onRemoveSlot, 
           <div className="tss-box-visual-col">
             <div className="tss-box-photo-frame">
               <img
-                src="/images/brand/four-pack-carrier.jpg"
+                {...responsiveImg('/images/brand/four-pack-carrier.jpg', IMG_SIZES.half)}
                 alt="The Sweet Spot 4-Cup Kraft Carrier Box"
                 loading="lazy"
               />
@@ -84,7 +85,7 @@ export default function FourPackBoxBuilder({ boxSlots, onAddSlot, onRemoveSlot, 
                   >
                     {cup ? (
                       <>
-                        <img src={cup.image} alt={cup.name} />
+                        <img {...responsiveImg(cup.image, IMG_SIZES.thumb)} alt={cup.name} />
                         <div className="tss-slot-info">
                           <span className="tss-slot-num">SLOT 0{slotIdx + 1}</span>
                           <strong>{cup.name}</strong>
@@ -123,7 +124,7 @@ export default function FourPackBoxBuilder({ boxSlots, onAddSlot, onRemoveSlot, 
                       className="tss-quick-cup-pill"
                       onClick={() => onAddSlot(p)}
                     >
-                      <img src={p.image} alt={p.name} />
+                      <img {...responsiveImg(p.image, IMG_SIZES.thumb)} alt={p.name} loading="lazy" />
                       <span>{p.name.replace(' Cup', '').replace(' Parfait', '')}</span>
                       <Plus size={13} />
                     </button>

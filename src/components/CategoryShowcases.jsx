@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, PackagePlus, Sparkles, Flame, Layers } from 'lucide-react';
 import { MENU_CATEGORIES, PRODUCTS } from '../data/sweetSpotData';
+import { IMG_SIZES, responsiveImg } from '../utils/responsiveImage';
 
 const FOUR_WORLDS = [
   {
@@ -98,7 +99,7 @@ export default function CategoryShowcases({ onAddToCart, onAddToBox }) {
               onClick={() => selectWorld(w.id)}
             >
               <div className="tss-world-img-wrap">
-                <img src={w.image} alt={w.title} loading="lazy" />
+                <img {...responsiveImg(w.image, IMG_SIZES.world)} alt={w.title} loading="lazy" />
                 <div className="tss-world-gradient" />
               </div>
               <div className="tss-world-body">
@@ -139,14 +140,14 @@ export default function CategoryShowcases({ onAddToCart, onAddToBox }) {
             <article key={product.id} className="tss-product-card">
               <div className="tss-product-media">
                 <img
-                  src={product.image}
+                  {...responsiveImg(product.image, IMG_SIZES.product)}
                   alt={product.name}
                   className="tss-img-primary"
                   loading="lazy"
                 />
                 {product.hoverImage && (
                   <img
-                    src={product.hoverImage}
+                    {...responsiveImg(product.hoverImage, IMG_SIZES.product)}
                     alt={`${product.name} closeup`}
                     className="tss-img-hover"
                     loading="lazy"

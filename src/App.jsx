@@ -7,6 +7,7 @@ import CupCustomizerStudio from './components/CupCustomizerStudio';
 import FourPackBoxBuilder from './components/FourPackBoxBuilder';
 import StoryAndGallery from './components/StoryAndGallery';
 import CartDrawer from './components/CartDrawer';
+import { prefetchLiveCup } from './components/LazyLiveCup';
 
 export default function App() {
   const [theme, setTheme] = useState('dark');
@@ -40,6 +41,22 @@ export default function App() {
       metaTheme.setAttribute('content', theme === 'light' ? '#fdf8f2' : '#120b09');
     }
   }, [theme]);
+
+  // After the page has finished loading, fetch the 3D engine and cup model in the background
+  // so the live 3D views are ready by the time the visitor scrolls to them.
+  useEffect(() => {
+    if (navigator.connection?.saveData) return undefined;
+    let timer;
+    const start = () => {
+      timer = setTimeout(prefetchLiveCup, 1500);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', start);
+    };
+  }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));

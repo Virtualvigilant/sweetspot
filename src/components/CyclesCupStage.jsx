@@ -1,10 +1,44 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useInView } from '../utils/useInView';
 
 const TOTAL_FRAMES = 16;
 const FRAME_URLS = Array.from(
   { length: TOTAL_FRAMES },
   (_, i) => `/cycles_frames/frame_${String(i).padStart(2, '0')}.webp`
 );
+const PLATE_URLS = {
+  hero: '/cycles_frames/cycles_hero.webp',
+  exploded: '/cycles_frames/cycles_exploded.webp',
+  peek: '/cycles_frames/cycles_peek.webp',
+};
+
+// One shared Image per URL, so every Cycles stage on the page reuses the same downloads.
+const imageCache = new Map();
+function loadShared(url, onLoad) {
+  let entry = imageCache.get(url);
+  if (!entry) {
+    const img = new Image();
+    img.decoding = 'async';
+    entry = { img, ready: false, waiters: [] };
+    const thisEntry = entry;
+    img.onload = () => {
+      thisEntry.ready = true;
+      thisEntry.waiters.splice(0).forEach((fn) => fn(img));
+    };
+    img.src = url;
+    imageCache.set(url, entry);
+  }
+  if (entry.ready) {
+    onLoad(entry.img);
+    return () => {};
+  }
+  entry.waiters.push(onLoad);
+  const waiters = entry.waiters;
+  return () => {
+    const i = waiters.indexOf(onLoad);
+    if (i >= 0) waiters.splice(i, 1);
+  };
+}
 
 const EXPLODED_CALLOUTS = [
   { top: '10%', side: 'right', num: '06', label: 'Crystal Dome & Kraft Seal' },
@@ -27,6 +61,7 @@ export default function CyclesCupStage({
   accentColor = '#E02E4A',
   stageCallout = '',
 }) {
+  const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const tiltRef = useRef({ rx: 0, ry: 0, targetRx: 0, targetRy: 0 });
   const imagesRef = useRef({
@@ -36,49 +71,47 @@ export default function CyclesCupStage({
     peek: null,
   });
   const [loadedCount, setLoadedCount] = useState(0);
+  const nearViewport = useInView(rootRef, { rootMargin: '600px', once: true });
+  const visible = useInView(rootRef, { rootMargin: '50px' });
 
-  // Preload all Cycles Ray-Traced WebP plates
+  // Load the Cycles WebP plates once the stage is close to the screen. The static hero only
+  // needs its three plates; the 16 scroll frames are fetched only by the scrubbing stages.
   useEffect(() => {
-    let mounted = true;
-
-    const loadImg = (url, onDone) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => {
-        if (mounted) onDone(img);
-      };
-      img.src = url;
+    if (!nearViewport) return undefined;
+    const cancels = [];
+    const track = (url, assign) => {
+      cancels.push(
+        loadShared(url, (img) => {
+          assign(img);
+          setLoadedCount((c) => c + 1);
+        })
+      );
     };
 
-    loadImg('/cycles_frames/cycles_hero.webp', (img) => {
+    track(PLATE_URLS.hero, (img) => {
       imagesRef.current.hero = img;
-      setLoadedCount((c) => c + 1);
     });
-    loadImg('/cycles_frames/cycles_exploded.webp', (img) => {
+    track(PLATE_URLS.exploded, (img) => {
       imagesRef.current.exploded = img;
-      setLoadedCount((c) => c + 1);
     });
-    loadImg('/cycles_frames/cycles_peek.webp', (img) => {
+    track(PLATE_URLS.peek, (img) => {
       imagesRef.current.peek = img;
-      setLoadedCount((c) => c + 1);
     });
-
-    FRAME_URLS.forEach((url, idx) => {
-      loadImg(url, (img) => {
-        imagesRef.current.frames[idx] = img;
-        setLoadedCount((c) => c + 1);
+    if (!staticMode) {
+      FRAME_URLS.forEach((url, idx) => {
+        track(url, (img) => {
+          imagesRef.current.frames[idx] = img;
+        });
       });
-    });
+    }
 
-    return () => {
-      mounted = false;
-    };
-  }, []);
+    return () => cancels.forEach((cancel) => cancel());
+  }, [nearViewport, staticMode]);
 
-  // 60fps Canvas Render Loop for silky sub-frame scrubbing & tilt
+  // 60fps Canvas Render Loop for silky sub-frame scrubbing & tilt (paused while off screen)
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !visible) return;
     const ctx = canvas.getContext('2d');
     let rafId;
 
@@ -152,7 +185,7 @@ export default function CyclesCupStage({
 
     rafId = requestAnimationFrame(renderLoop);
     return () => cancelAnimationFrame(rafId);
-  }, [exploded, sealPeeled, staticMode, progressRef, loadedCount]);
+  }, [exploded, sealPeeled, staticMode, progressRef, loadedCount, visible]);
 
   const handlePointerMove = (e) => {
     if (e.pointerType === 'touch') return;
@@ -170,6 +203,7 @@ export default function CyclesCupStage({
 
   return (
     <div
+      ref={rootRef}
       className="tss-cycles-stage"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}

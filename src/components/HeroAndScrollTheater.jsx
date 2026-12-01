@@ -1,6 +1,4 @@
-import React, { Suspense, useEffect, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Layers,
   ArrowDown,
@@ -13,7 +11,7 @@ import {
   Hand,
 } from 'lucide-react';
 import CyclesCupStage from './CyclesCupStage';
-import { CupStudioLighting, SweetSpotCupModel } from './SweetSpotCup3D';
+import LazyLiveCup from './LazyLiveCup';
 import { SCROLL_STAGES } from '../data/sweetSpotData';
 
 export default function HeroAndScrollTheater({
@@ -114,31 +112,15 @@ export default function HeroAndScrollTheater({
   const allowOrbitDrag = !isMobile || touchSpinEnabled;
 
   const renderLive3DCanvas = (isScrollMode, exp, peel, spin = false, interactive = true) => (
-    <Canvas
-      dpr={[1, 2]}
-      camera={{ position: [0, 0.42, 5.75], fov: 37 }}
-      gl={{ antialias: true, alpha: true }}
-      style={{ touchAction: allowOrbitDrag && interactive ? 'none' : 'pan-y' }}
-    >
-      <Suspense fallback={null}>
-        <CupStudioLighting />
-        <SweetSpotCupModel
-          mode={isScrollMode ? 'scroll' : 'customizer'}
-          scrollProgressRef={isScrollMode ? scrollProgressRef : null}
-          exploded={exp}
-          sealPeeled={peel}
-          autoSpin={spin || (isMobile && !touchSpinEnabled)}
-        />
-        {interactive && allowOrbitDrag && (
-          <OrbitControls
-            enableZoom={false}
-            enablePan={false}
-            minPolarAngle={Math.PI / 4}
-            maxPolarAngle={Math.PI / 1.75}
-          />
-        )}
-      </Suspense>
-    </Canvas>
+    <LazyLiveCup
+      mode={isScrollMode ? 'scroll' : 'customizer'}
+      scrollProgressRef={isScrollMode ? scrollProgressRef : null}
+      exploded={exp}
+      sealPeeled={peel}
+      autoSpin={spin || (isMobile && !touchSpinEnabled)}
+      allowDrag={interactive && allowOrbitDrag}
+      maxPolarAngle={Math.PI / 1.75}
+    />
   );
 
   return (

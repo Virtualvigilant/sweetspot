@@ -1,6 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import React, { useEffect, useMemo, useState } from 'react';
 import confetti from 'canvas-confetti';
 import {
   Sparkles,
@@ -13,8 +11,8 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { CUSTOMIZER_OPTIONS } from '../data/sweetSpotData';
-import { CupStudioLighting, SweetSpotCupModel } from './SweetSpotCup3D';
 import CyclesCupStage from './CyclesCupStage';
+import LazyLiveCup from './LazyLiveCup';
 
 class WebGLErrorBoundary extends React.Component {
   constructor(props) {
@@ -172,30 +170,14 @@ export default function CupCustomizerStudio({ onAddCustomCup }) {
                 cyclesFallback
               ) : (
                 <WebGLErrorBoundary fallback={cyclesFallback}>
-                  <Canvas
-                    dpr={[1, 2]}
-                    camera={{ position: [0, 0.42, 5.75], fov: 37 }}
-                    gl={{ antialias: true, alpha: true }}
-                    style={{ touchAction: !isMobile || touchSpin ? 'none' : 'pan-y' }}
-                  >
-                    <Suspense fallback={null}>
-                      <CupStudioLighting />
-                      <SweetSpotCupModel
-                        exploded={exploded}
-                        sealPeeled={sealPeeled}
-                        customConfig={selected}
-                        autoSpin={true}
-                      />
-                      {(!isMobile || touchSpin) && (
-                        <OrbitControls
-                          enableZoom={false}
-                          enablePan={false}
-                          minPolarAngle={Math.PI / 4}
-                          maxPolarAngle={Math.PI / 1.8}
-                        />
-                      )}
-                    </Suspense>
-                  </Canvas>
+                  <LazyLiveCup
+                    exploded={exploded}
+                    sealPeeled={sealPeeled}
+                    customConfig={selected}
+                    autoSpin={true}
+                    allowDrag={!isMobile || touchSpin}
+                    maxPolarAngle={Math.PI / 1.8}
+                  />
                 </WebGLErrorBoundary>
               )}
             </div>
