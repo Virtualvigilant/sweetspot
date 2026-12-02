@@ -38,13 +38,13 @@ const FOUR_WORLDS = [
   },
 ];
 
-export default function CategoryShowcases({ onAddToCart, onAddToBox }) {
+export default function CategoryShowcases({ products = PRODUCTS, onAddToCart, onAddToBox }) {
   const [selectedCat, setSelectedCat] = useState('all');
 
   const visibleProducts =
     selectedCat === 'all'
-      ? PRODUCTS
-      : PRODUCTS.filter((item) => item.category === selectedCat);
+      ? products
+      : products.filter((item) => item.category === selectedCat);
 
   const selectWorld = (catId) => {
     setSelectedCat(catId);

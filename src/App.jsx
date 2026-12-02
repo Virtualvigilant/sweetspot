@@ -8,26 +8,62 @@ import FourPackBoxBuilder from './components/FourPackBoxBuilder';
 import StoryAndGallery from './components/StoryAndGallery';
 import CartDrawer from './components/CartDrawer';
 import { prefetchLiveCup } from './components/LazyLiveCup';
+import { PRODUCTS as FALLBACK_PRODUCTS } from './data/sweetSpotData';
+import { fetchStorefrontData } from './lib/supabase';
+
+const DEFAULT_WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || '254701502683';
 
 export default function App() {
   const [theme, setTheme] = useState('dark');
+  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
+  const [deliveryZones, setDeliveryZones] = useState(null);
+  const [whatsappNumber, setWhatsappNumber] = useState(DEFAULT_WHATSAPP);
   const [cart, setCart] = useState([]);
   const [boxSlots, setBoxSlots] = useState([
     {
       id: 'ruby-strawberry-cheesecake',
       name: 'Ruby Strawberry Cheesecake Cup',
-      price: 450,
+      price: 250,
       image: '/images/brand/strawberry-cheesecake-solo.jpg',
     },
     {
       id: 'midnight-oreo-fudge',
       name: 'Midnight Oreo & Dark Fudge Cup',
-      price: 450,
+      price: 280,
       image: '/images/brand/oreo-fudge-solo.jpg',
     },
   ]);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState(null);
+
+  // Sync live menu catalog, delivery zones & storefront settings from Supabase
+  useEffect(() => {
+    let mounted = true;
+    fetchStorefrontData()
+      .then(({ products: liveProducts, zones, settings }) => {
+        if (!mounted) return;
+        if (liveProducts?.length) {
+          setProducts(liveProducts);
+          const byId = new Map(liveProducts.map((p) => [p.id, p]));
+          setBoxSlots((prev) =>
+            prev.map((slot) => {
+              const live = byId.get(slot.id);
+              return live ? { ...slot, name: live.name, price: live.price, image: live.image } : slot;
+            })
+          );
+        }
+        if (zones?.length) setDeliveryZones(zones);
+        if (settings?.whatsapp_number) {
+          setWhatsappNumber(String(settings.whatsapp_number));
+        }
+      })
+      .catch(() => {
+        // Keep static fallback data smoothly if offline
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // Always default to Dark Mode on load; update HTML attribute & status bar when toggled
   useEffect(() => {
@@ -160,11 +196,16 @@ export default function App() {
           onJumpCustomizer={() => scrollToSection('customizer')}
         />
 
-        <CategoryShowcases onAddToCart={addToCart} onAddToBox={addCupToBox} />
+        <CategoryShowcases
+          products={products}
+          onAddToCart={addToCart}
+          onAddToBox={addCupToBox}
+        />
 
         <CupCustomizerStudio onAddCustomCup={addToCart} />
 
         <FourPackBoxBuilder
+          products={products}
           boxSlots={boxSlots}
           onAddSlot={addCupToBox}
           onRemoveSlot={removeBoxSlot}
@@ -178,6 +219,8 @@ export default function App() {
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
         items={cart}
+        zones={deliveryZones}
+        whatsappNumber={whatsappNumber}
         onUpdateQty={updateCartQty}
         onRemoveItem={removeCartItem}
         onClearCart={() => setCart([])}

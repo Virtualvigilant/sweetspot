@@ -4,7 +4,13 @@ import { Package, Plus, X, Gift, Sparkles, Check } from 'lucide-react';
 import { PRODUCTS } from '../data/sweetSpotData';
 import { IMG_SIZES, responsiveImg } from '../utils/responsiveImage';
 
-export default function FourPackBoxBuilder({ boxSlots, onAddSlot, onRemoveSlot, onCommitBoxToCart }) {
+export default function FourPackBoxBuilder({
+  products = PRODUCTS,
+  boxSlots,
+  onAddSlot,
+  onRemoveSlot,
+  onCommitBoxToCart,
+}) {
   const [giftNote, setGiftNote] = useState('');
   const [committed, setCommitted] = useState(false);
 
@@ -118,7 +124,7 @@ export default function FourPackBoxBuilder({ boxSlots, onAddSlot, onRemoveSlot, 
                   TAP TO DROP INTO SLOT 0{filledCount + 1} ({4 - filledCount} REMAINING):
                 </span>
                 <div className="tss-quick-pick-chips">
-                  {PRODUCTS.map((p) => (
+                  {products.map((p) => (
                     <button
                       key={p.id}
                       className="tss-quick-cup-pill"
