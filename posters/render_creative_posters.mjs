@@ -490,7 +490,7 @@ function buildCreativeHtml(theme) {
     .polaroid-sub {
       font-size: 10.5px;
       color: ${t.polaroidSub};
-      margin-top: 2px;
+      margin-top: 2px
     }
 
     .polaroid-price {
@@ -505,13 +505,13 @@ function buildCreativeHtml(theme) {
     .caramel-card {
       position: absolute;
       top: 236px;
-      left: 736px;
+      left: 736px;                                         
       width: 292px;
-      height: 368px;
+      height: 368px;                                                                                                                                                                                                                         
       border-radius: 20px;
       overflow: hidden;
       border: 1.5px solid ${t.cardBorder};
-      box-shadow: ${t.shadowHeavy};
+      box-shadow: ${t.shadowHeavy};                      
       transform: rotate(2.8deg);
       z-index: 11;
     }
@@ -521,7 +521,7 @@ function buildCreativeHtml(theme) {
       height: 100%;
       object-fit: cover;
       object-position: center 45%;
-      display: block;
+      display: block;                                                                                                                                                                  
     }
 
     .caramel-overlay {

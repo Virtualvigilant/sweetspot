@@ -4,6 +4,11 @@ import { useFrame } from '@react-three/fiber';
 import { ContactShadows, Sparkles, useGLTF } from '@react-three/drei';
 import { createFrontBadgeTexture, createSealStripTexture } from '../utils/labelTextures';
 
+// Draco-compressed copy made by `npm run optimize:model` (87 KB gzipped instead of 300 KB).
+// The decoder is served from /draco/ on this site rather than from Google's CDN.
+const CUP_MODEL_URL = '/models/sweet_spot_cup.draco.glb';
+const DRACO_DECODER_PATH = '/draco/';
+
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
 }
@@ -78,7 +83,7 @@ export function SweetSpotCupModel({
   customConfig = null,
   autoSpin = true,
 }) {
-  const gltf = useGLTF('/models/sweet_spot_cup.glb');
+  const gltf = useGLTF(CUP_MODEL_URL, DRACO_DECODER_PATH);
   const outerGroupRef = useRef();
   const cupSpinGroupRef = useRef();
   const explodeBlendRef = useRef(0);
@@ -558,4 +563,4 @@ export function SweetSpotCupModel({
   );
 }
 
-useGLTF.preload('/models/sweet_spot_cup.glb');
+useGLTF.preload(CUP_MODEL_URL, DRACO_DECODER_PATH);
