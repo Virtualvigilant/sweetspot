@@ -125,7 +125,7 @@ export default function CategoryShowcases({ products = PRODUCTS, onAddToCart, on
                 className={`tss-filter-tab ${selectedCat === cat.id ? 'is-active' : ''}`}
                 onClick={() => setSelectedCat(cat.id)}
               >
-                {cat.label}
+                {cat.id === 'all' ? `${cat.label} (${products.length})` : cat.label}
               </button>
             ))}
           </div>

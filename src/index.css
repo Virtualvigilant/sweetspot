@@ -3312,3 +3312,72 @@ body,
   text-transform: uppercase;
   color: var(--cream-400);
 }
+
+/* 4-Pack set boxes (printed menu prices) */
+.tss-box-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.tss-box-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 16px;
+  background: rgba(255, 250, 243, 0.06);
+  border: 1px solid var(--border-warm);
+  color: inherit;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.tss-box-tier:hover:not(:disabled),
+.tss-box-tier.is-active {
+  border-color: var(--kraft-gold);
+  background: rgba(216, 180, 138, 0.18);
+}
+
+.tss-box-tier:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tss-box-tier-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kraft-gold);
+}
+
+.tss-box-tier strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.tss-box-tier small {
+  font-size: 0.72rem;
+  color: var(--cream-400);
+}
+
+[data-theme='light'] .tss-box-tier {
+  background: rgba(154, 96, 44, 0.06);
+}
+
+[data-theme='light'] .tss-box-tier.is-active {
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(68, 38, 18, 0.06);
+}
+
+@media (max-width: 768px) {
+  .tss-box-tiers {
+    gap: 0.4rem;
+  }
+  .tss-box-tier strong {
+    font-size: 1rem;
+  }
+}

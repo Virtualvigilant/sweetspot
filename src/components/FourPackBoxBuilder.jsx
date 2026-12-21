@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Package, Plus, X, Gift, Sparkles, Check } from 'lucide-react';
-import { PRODUCTS } from '../data/sweetSpotData';
+import { FOUR_PACK_DISCOUNT, FOUR_PACK_TIERS, PRODUCTS } from '../data/sweetSpotData';
 import { IMG_SIZES, responsiveImg } from '../utils/responsiveImage';
 
 export default function FourPackBoxBuilder({
@@ -9,6 +9,7 @@ export default function FourPackBoxBuilder({
   boxSlots,
   onAddSlot,
   onRemoveSlot,
+  onFillBox,
   onCommitBoxToCart,
 }) {
   const [giftNote, setGiftNote] = useState('');
@@ -16,7 +17,17 @@ export default function FourPackBoxBuilder({
 
   const filledCount = boxSlots.length;
   const rawSubtotal = boxSlots.reduce((acc, item) => acc + item.price, 0);
-  const discountedTotal = Math.round(rawSubtotal * 0.9); // 10% 4-Pack Bundle Savings!
+  const productsById = new Map(products.map((p) => [p.id, p]));
+  const tierCups = (tier) => tier.cupIds.map((id) => productsById.get(id));
+  // A full box holding exactly a set box's cups is sold at that box's printed price.
+  const slotKey = boxSlots.map((s) => s.id).sort().join('|');
+  const matchedTier =
+    filledCount === 4
+      ? FOUR_PACK_TIERS.find((t) => [...t.cupIds].sort().join('|') === slotKey) || null
+      : null;
+  const discountedTotal = matchedTier
+    ? matchedTier.price
+    : Math.round(rawSubtotal * (1 - FOUR_PACK_DISCOUNT));
 
   const handleAddCompleteBox = () => {
     if (filledCount < 4) return;
@@ -28,7 +39,9 @@ export default function FourPackBoxBuilder({
     });
     onCommitBoxToCart({
       id: `box-4pack-${Date.now()}`,
-      name: 'Signature 4-Cup Kraft Carrier Box (10% Bundle Save)',
+      name: matchedTier
+        ? `${matchedTier.label} Kraft Carrier Box (${matchedTier.blurb})`
+        : 'Signature 4-Cup Kraft Carrier Box (10% Bundle Save)',
       price: discountedTotal,
       image: '/images/brand/four-pack-carrier.jpg',
       isBox: true,
@@ -77,8 +90,31 @@ export default function FourPackBoxBuilder({
             </h2>
             <p className="tss-box-intro">
               Mix any 4 cake cups, berry cheesecakes, mixed fruit bowls, or layered cocktails into
-              our signature carry handle box and unlock <strong>10% off automatically</strong>.
+              our signature carry handle box and unlock <strong>10% off automatically</strong>, or
+              grab one of our set boxes from{' '}
+              <strong>KES {Math.min(...FOUR_PACK_TIERS.map((t) => t.price))}</strong>.
             </p>
+
+            {/* Set boxes at their printed menu prices */}
+            <div className="tss-box-tiers">
+              {FOUR_PACK_TIERS.map((tier) => {
+                const cups = tierCups(tier);
+                const available = cups.every(Boolean);
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    className={`tss-box-tier ${matchedTier?.id === tier.id ? 'is-active' : ''}`}
+                    disabled={!available}
+                    onClick={() => onFillBox(cups)}
+                  >
+                    <span className="tss-box-tier-label">{tier.label}</span>
+                    <strong>KES {tier.price.toLocaleString('en-KE')}</strong>
+                    <small>{tier.blurb}</small>
+                  </button>
+                );
+              })}
+            </div>
 
             {/* 4 Interactive Slots */}
             <div className="tss-four-slots-grid">
@@ -159,12 +195,19 @@ export default function FourPackBoxBuilder({
               <div className="tss-box-pricing">
                 <span>
                   {filledCount}/4 Cups Selected{' '}
-                  {filledCount === 4 && <em>(10% Bundle Discount Applied!)</em>}
+                  {filledCount === 4 && (
+                    <em>
+                      {matchedTier
+                        ? `(${matchedTier.label} Box Price!)`
+                        : '(10% Bundle Discount Applied!)'}
+                    </em>
+                  )}
                 </span>
                 <strong>
                   {filledCount === 4 ? (
                     <>
-                      <del>KES {rawSubtotal}</del> KES {discountedTotal}
+                      {discountedTotal < rawSubtotal && <del>KES {rawSubtotal}</del>}
+                      KES {discountedTotal}
                     </>
                   ) : (
                     `KES ${rawSubtotal}`

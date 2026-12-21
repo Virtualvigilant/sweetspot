@@ -161,6 +161,11 @@ export default function App() {
     showToast(`Added to 4-Pack Box (${boxSlots.length + 1}/4)`);
   };
 
+  const fillBox = (cups) => {
+    setBoxSlots(cups.slice(0, 4));
+    showToast('4-Pack Box packed! Review it below.');
+  };
+
   const removeBoxSlot = (slotIdx) => {
     setBoxSlots((prev) => prev.filter((_, idx) => idx !== slotIdx));
   };
@@ -209,6 +214,7 @@ export default function App() {
           boxSlots={boxSlots}
           onAddSlot={addCupToBox}
           onRemoveSlot={removeBoxSlot}
+          onFillBox={fillBox}
           onCommitBoxToCart={commitBoxToCart}
         />
 
