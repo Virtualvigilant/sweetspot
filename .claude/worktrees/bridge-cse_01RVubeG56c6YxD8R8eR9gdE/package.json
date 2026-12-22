@@ -1,0 +1,34 @@
+{
+  "name": "the-sweet-spot-nakuru",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "optimize:model": "node scripts/optimize-model.mjs",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.114.3",
+    "@react-three/fiber": "^8.17.10",
+    "@supabase/supabase-js": "^2.120.0",
+    "canvas-confetti": "^1.9.3",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.16",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "draco3dgltf": "^1.5.9",
+    "sharp": "^0.33.5",
+    "vite": "^5.4.11"
+  }
+}

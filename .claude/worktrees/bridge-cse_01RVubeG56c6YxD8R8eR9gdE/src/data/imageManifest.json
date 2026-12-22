@@ -1,0 +1,119 @@
+{
+  "/images/brand/four-pack-carrier.jpg": {
+    "base": "/images/opt/brand/four-pack-carrier",
+    "widths": [
+      160,
+      480,
+      960,
+      1600
+    ],
+    "width": 2400,
+    "height": 1792
+  },
+  "/images/brand/four-signature-lineup.jpg": {
+    "base": "/images/opt/brand/four-signature-lineup",
+    "widths": [
+      160,
+      480,
+      960,
+      1600
+    ],
+    "width": 2400,
+    "height": 1792
+  },
+  "/images/brand/oreo-fudge-solo.jpg": {
+    "base": "/images/opt/brand/oreo-fudge-solo",
+    "widths": [
+      160,
+      480,
+      960,
+      1600
+    ],
+    "width": 1792,
+    "height": 2400
+  },
+  "/images/brand/passion-tiramisu-duo.jpg": {
+    "base": "/images/opt/brand/passion-tiramisu-duo",
+    "widths": [
+      160,
+      480,
+      960,
+      1600
+    ],
+    "width": 2400,
+    "height": 1792
+  },
+  "/images/brand/spoon-indulge-scoop.jpg": {
+    "base": "/images/opt/brand/spoon-indulge-scoop",
+    "widths": [
+      160,
+      480,
+      960,
+      1600
+    ],
+    "width": 2400,
+    "height": 1792
+  },
+  "/images/brand/strawberry-cheesecake-solo.jpg": {
+    "base": "/images/opt/brand/strawberry-cheesecake-solo",
+    "widths": [
+      160,
+      480,
+      960,
+      1600
+    ],
+    "width": 1792,
+    "height": 2400
+  },
+  "/images/brand/trio-lineup-mpesa.jpg": {
+    "base": "/images/opt/brand/trio-lineup-mpesa",
+    "widths": [
+      160,
+      480,
+      960,
+      1600
+    ],
+    "width": 2400,
+    "height": 1792
+  },
+  "/images/editorial/berry-bliss-medley.jpg": {
+    "base": "/images/opt/editorial/berry-bliss-medley",
+    "widths": [
+      160,
+      480,
+      896
+    ],
+    "width": 896,
+    "height": 1200
+  },
+  "/images/editorial/fruit-cocktail-special.jpg": {
+    "base": "/images/opt/editorial/fruit-cocktail-special",
+    "widths": [
+      160,
+      480,
+      896
+    ],
+    "width": 896,
+    "height": 1200
+  },
+  "/images/editorial/mixed-fruits-cup.jpg": {
+    "base": "/images/opt/editorial/mixed-fruits-cup",
+    "widths": [
+      160,
+      480,
+      896
+    ],
+    "width": 896,
+    "height": 1200
+  },
+  "/images/editorial/nutty-caramel-cake-cup.jpg": {
+    "base": "/images/opt/editorial/nutty-caramel-cake-cup",
+    "widths": [
+      160,
+      480,
+      896
+    ],
+    "width": 896,
+    "height": 1200
+  }
+}
